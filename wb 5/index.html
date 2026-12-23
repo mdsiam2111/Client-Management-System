@@ -1,0 +1,180 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ClientHub - Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Top Navigation -->
+    <nav class="topbar">
+        <div class="logo">
+            <span class="logo-icon">C</span>
+            ClientHub
+        </div>
+
+        <div class="nav-links">
+            <a href="#dashboard">Dashboard</a>
+            <a href="#add-client">Add Client</a>
+            <a href="#clients">Clients</a>
+            <a href="#settings">Settings</a>
+        </div>
+
+        <div class="profile">
+            <span class="profile-icon">A</span>
+            <span>Admin</span>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Welcome Section -->
+        <section id="dashboard" class="welcome-section">
+            <div>
+                <p class="welcome-small">CLIENT MANAGEMENT PORTAL</p>
+                <h1>Welcome Back, Admin!</h1>
+                <p>Manage your business relationships in one place.</p>
+            </div>
+
+            <a href="#add-client" class="welcome-button">
+                + Add New Client
+            </a>
+        </section>
+
+        <!-- Statistics -->
+        <section class="statistics">
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span>Total Clients</span>
+                    <span class="stat-icon orange">👥</span>
+                </div>
+                <h2 id="totalClients">0</h2>
+                <p>All registered clients</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span>Active Clients</span>
+                    <span class="stat-icon green">✓</span>
+                </div>
+                <h2 id="activeClients">0</h2>
+                <p>Currently active clients</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span>Inactive Clients</span>
+                    <span class="stat-icon red">!</span>
+                </div>
+                <h2 id="inactiveClients">0</h2>
+                <p>Currently inactive clients</p>
+            </div>
+        </section>
+
+        <!-- Add Client Section -->
+        <section id="add-client" class="panel">
+            <div class="section-heading">
+                <div>
+                    <h2>Add New Client</h2>
+                    <p>Enter the client information below.</p>
+                </div>
+                <span class="heading-icon">＋</span>
+            </div>
+
+            <form id="clientForm">
+
+                <div class="form-group">
+                    <label>Client Name</label>
+                    <input type="text" id="clientName"
+                        placeholder="Enter client name" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" id="clientEmail"
+                        placeholder="Enter email address" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Phone Number</label>
+                    <input type="text" id="clientPhone"
+                        placeholder="Enter phone number" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Company Name</label>
+                    <input type="text" id="clientCompany"
+                        placeholder="Enter company name" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Client Status</label>
+                    <select id="clientStatus">
+                        <option value="Active">Active</option>
+                        <option value="Inactive">Inactive</option>
+                    </select>
+                </div>
+
+                <div class="form-group form-button">
+                    <label>&nbsp;</label>
+                    <button type="submit">Save Client →</button>
+                </div>
+
+            </form>
+        </section>
+
+        <!-- Client Directory -->
+        <section id="clients" class="panel">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Client Directory</h2>
+                    <p>View and manage all your clients.</p>
+                </div>
+                <span class="directory-label">CLIENT LIST</span>
+            </div>
+
+            <div class="search-area">
+                <input type="text" id="clientSearch"
+                    placeholder="🔍 Search by name, email or company...">
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>CLIENT NAME</th>
+                            <th>EMAIL ADDRESS</th>
+                            <th>PHONE</th>
+                            <th>COMPANY</th>
+                            <th>STATUS</th>
+                            <th>ACTION</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="clientList"></tbody>
+                </table>
+            </div>
+
+        </section>
+
+        <!-- Settings -->
+        <section id="settings" class="panel">
+            <h2>Settings</h2>
+            <p>Welcome to ClientHub Management System.</p>
+        </section>
+
+        <footer>
+            <p>© 2026 ClientHub | Client Management System</p>
+        </footer>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
